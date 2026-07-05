@@ -1,0 +1,67 @@
+# Các chú thích được cung cấp xuyên suốt file này để giúp bạn bắt đầu.
+# Nếu cần thêm trợ giúp, hãy xem tài liệu tham khảo Docker Compose tại:
+# https://docs.docker.com/go/compose-spec-reference/
+
+# Tại đây, các thiết lập định nghĩa ứng dụng của bạn như một service có tên là "server".
+# Service này sẽ được build từ file Dockerfile trong thư mục hiện tại.
+# Bạn có thể thêm các service khác mà ứng dụng của mình cần, chẳng hạn như
+# cơ sở dữ liệu (database) hoặc bộ nhớ đệm (cache). Ví dụ tham khảo tại:
+# https://github.com/docker/awesome-compose
+
+services:
+  server:
+    build:
+      context: .
+    environment:
+      NODE_ENV: production
+    ports:
+      - 8080:8080
+
+# Phần bên dưới đã được comment lại là ví dụ về cách định nghĩa một
+# cơ sở dữ liệu PostgreSQL mà ứng dụng của bạn có thể sử dụng.
+#
+# `depends_on` yêu cầu Docker Compose khởi động cơ sở dữ liệu trước,
+# sau đó mới khởi động ứng dụng của bạn.
+#
+# Volume `db-data` dùng để lưu trữ dữ liệu của cơ sở dữ liệu,
+# giúp dữ liệu vẫn được giữ lại ngay cả khi container bị dừng hoặc khởi động lại.
+#
+# Secret `db-password` được dùng để thiết lập mật khẩu cho cơ sở dữ liệu.
+#
+# Trước khi chạy lệnh `docker-compose up`, bạn phải tạo file
+# `db/password.txt` và ghi mật khẩu bạn muốn sử dụng vào trong file đó.
+
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#
+#   db:
+#     image: postgres
+#     restart: always
+#     user: postgres
+#
+#     secrets:
+#       - db-password
+#
+#     volumes:
+#       - db-data:/var/lib/postgresql/data
+#
+#     environment:
+#       - POSTGRES_DB=example
+#       - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
+#
+#     expose:
+#       - 5432
+#
+#     healthcheck:
+#       test: [ "CMD", "pg_isready" ]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+#
+# volumes:
+#   db-data:
+#
+# secrets:
+#   db-password:
+#     file: db/password.txt
