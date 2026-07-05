@@ -65,3 +65,28 @@ services:
 # secrets:
 #   db-password:
 #     file: db/password.txt
+
+# =============================HUONG DAN VIET FILE compose.yaml====================
+# Bước 1: Chọn hệ điều hành cơ sở (Base image). Dùng bản 'alpine' cho nhẹ.
+# FROM node:18-alpine
+
+# # Bước 2: Tạo một thư mục ảo bên trong container để làm việc
+# WORKDIR /app
+
+# # Bước 3: Copy 2 file quản lý thư viện vào trước (package.json và package-lock.json)
+# COPY package*.json ./
+
+# # Bước 4: Cài đặt thư viện. 
+# # (Làm bước này trước khi copy toàn bộ code giúp Docker lưu cache lại, 
+# # lần sau build sẽ cực kỳ nhanh nếu bạn không thêm thư viện mới).
+# RUN npm install
+
+# # Bước 5: Copy toàn bộ mã nguồn của bạn vào container
+# COPY . .
+
+# # Bước 6: Khai báo cổng mà app của bạn đang chạy (ví dụ 3000)
+# EXPOSE 3000
+
+# # Bước 7: Lệnh khởi chạy ứng dụng khi container bắt đầu
+# CMD ["npm", "start"]
+# =========================================================================
